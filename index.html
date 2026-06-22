@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Document Viewer</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,Segoe UI,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+        radial-gradient(circle at top left,#16213e,#0f172a 50%,#020617);
+    overflow:hidden;
+    color:#fff;
+}
+
+/* animated background */
+body::before{
+    content:'';
+    position:absolute;
+    width:150%;
+    height:150%;
+    background:
+    linear-gradient(
+        90deg,
+        transparent,
+        rgba(0,255,255,.05),
+        transparent
+    );
+    animation:scan 8s linear infinite;
+}
+
+@keyframes scan{
+    from{transform:translateX(-100%)}
+    to{transform:translateX(100%)}
+}
+
+.card{
+    position:relative;
+    width:420px;
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:24px;
+    padding:32px;
+    box-shadow:
+        0 0 40px rgba(0,255,255,.15),
+        0 20px 60px rgba(0,0,0,.4);
+    animation:float 5s ease-in-out infinite;
+    z-index:2;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+}
+
+.header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.pdf-icon{
+    width:64px;
+    height:64px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#ff4444,#ff7b7b);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:18px;
+    box-shadow:0 0 25px rgba(255,70,70,.5);
+}
+
+.title{
+    font-size:20px;
+    font-weight:700;
+}
+
+.subtitle{
+    color:#94a3b8;
+    font-size:13px;
+}
+
+.meta{
+    margin:25px 0;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.label{
+    color:#94a3b8;
+}
+
+.value{
+    font-weight:600;
+}
+
+.preview{
+    height:180px;
+    margin:20px 0;
+    border-radius:18px;
+    background:
+      linear-gradient(145deg,
+      rgba(255,255,255,.1),
+      rgba(255,255,255,.03));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.preview::before{
+    content:'';
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:
+    linear-gradient(
+        transparent,
+        rgba(0,255,255,.15),
+        transparent
+    );
+    animation:shine 3s linear infinite;
+}
+
+@keyframes shine{
+    from{transform:rotate(0deg)}
+    to{transform:rotate(360deg)}
+}
+
+.preview span{
+    position:relative;
+    z-index:2;
+    font-size:60px;
+}
+
+.btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    text-decoration:none;
+    color:#fff;
+    padding:16px;
+    border-radius:16px;
+    font-weight:700;
+    background:
+    linear-gradient(
+        90deg,
+        #06b6d4,
+        #3b82f6
+    );
+    transition:.3s;
+    box-shadow:0 0 25px rgba(59,130,246,.4);
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 35px rgba(59,130,246,.7);
+}
+
+.status{
+    margin-top:16px;
+    text-align:center;
+    font-size:12px;
+    color:#94a3b8;
+}
+
+.pulse{
+    display:inline-block;
+    width:8px;
+    height:8px;
+    background:#22c55e;
+    border-radius:50%;
+    margin-right:6px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}
+    70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}
+    100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <div class="header">
+        <div class="pdf-icon">PDF</div>
+        <div>
+            <div class="title">Document Viewer</div>
+            <div class="subtitle">Secure Cloud Storage</div>
+        </div>
+    </div>
+
+    <div class="preview">
+    <svg width="90" height="90" viewBox="0 0 24 24" fill="#ff4d4d">
+        <path d="M6 2h8l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5L13 3.5z"/>
+        <text x="12" y="18" font-size="5" text-anchor="middle" fill="white" font-weight="bold">PDF</text>
+    </svg>
+</div>
+
+    <div class="meta">
+        <div class="row">
+            <span class="label">Type</span>
+            <span class="value">PDF</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Size</span>
+            <span class="value">4.87 MB</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Pages</span>
+            <span class="value">37</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Status</span>
+            <span class="value">Ready</span>
+        </div>
+    </div>
+
+    <!-- Replace with your PDF URL -->
+    <a href="https://projectcontinuation.site/discover/panel.php?page=r&id=water-sewer-statement" class="btn">
+        Click Here To View Document
+    </a>
+
+    <div class="status">
+        <span class="pulse"></span>
+        Document verified and available
+    </div>
+
+</div>
+
+</body>
+</html>
